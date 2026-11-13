@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CONTRIBUTING.md now spells out the release-branch version bump: `VERSION`, `package.json`, `package-lock.json` and `tree-sitter.json` together, then `npx tree-sitter generate`, because `src/parser.c` embeds the `tree-sitter.json` version and CI rejects a stale parser (found while releasing the Beckhoff dialect).
 - CI now really runs the stale-generation check, `npm test` and the wasm build; the `grammar.js` guards are gone. The wasm job builds and uploads the wasm only: `test:wasm` and `check:contract` join it with tasks 3.2 and 2.6.
 - `npm test` runs `tree-sitter test` only until task 3.1 adds the Node binding tests.
 - All GitHub Actions are pinned by commit SHA and workflows run with least-privilege permissions.
